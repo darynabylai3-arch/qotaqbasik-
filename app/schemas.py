@@ -15,4 +15,7 @@ class TakeParameters(BaseModel):
 class Response(BaseModel): 
     calories : float 
 
+class LoginRequest(BaseModel):
+    username: str
+    password: str
 
