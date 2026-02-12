@@ -1,0 +1,136 @@
+!Duplicates
+
+const input = require('fs').readFileSync('/dev/stdin', 'utf8').trim();
+const arr = JSON.parse(input);
+const uniqueArr = [...new Set(arr)];
+console.log(JSON.stringify(uniqueArr));
+
+
+!Rotate array
+
+const input = require('fs').readFileSync('/dev/stdin', 'utf8').trim();
+const lines = input.split('\n');
+const arr = JSON.parse(lines[0]);
+const k = JSON.parse(lines[1]) % arr.length;
+
+if (k === 0) {
+    console.log(JSON.stringify(arr));
+} else {
+    const rotated = [...arr.slice(-k), ...arr.slice(0, -k)];
+    console.log(JSON.stringify(rotated));
+}
+
+!Count occurrence
+
+const input = require('fs').readFileSync('/dev/stdin', 'utf8').trim();
+const lines = input.split('\n');
+const target = lines[0].trim();
+const arr = lines[1].trim().split(' ');
+
+const count = arr.reduce((acc, val) => acc + (val === target ? 1 : 0), 0);
+
+console.log(count);
+
+!Shape area 
+
+const input = require('fs').readFileSync('/dev/stdin', 'utf8').trim();
+const parts = input.split(' ');
+const shape = parts[0];
+
+class Shape {
+    constructor(dim1, dim2) {
+        this.dim1 = dim1;
+        this.dim2 = dim2;
+    }
+}
+
+class Rectangle extends Shape {
+    constructor(height, width) {
+        super(height, width);
+        this.height = height;
+        this.width = width;
+    }
+    area() {
+        return this.height * this.width;
+    }
+}
+
+class Square extends Shape {
+    constructor(side) {
+        super(side);
+        this.side = side;
+    }
+    area() {
+        return this.side * this.side;
+    }
+}
+
+let area;
+if (shape === 'rect') {
+    const rect = new Rectangle(Number(parts[1]), Number(parts[2]));
+    area = rect.area();
+} else if (shape === 'square') {
+    const square = new Square(Number(parts[1]));
+    area = square.area();
+}
+
+console.log(area);
+
+!Parse and acces
+
+const input = require('fs').readFileSync('/dev/stdin', 'utf8').trim();
+const obj = JSON.parse(input);
+console.log(obj.name);
+
+!extract and compute
+
+const input = require('fs').readFileSync('/dev/stdin', 'utf8').trim();
+const { a, b, operation } = JSON.parse(input);
+
+let result;
+switch (operation) {
+    case '+': result = a + b; break;
+    case '-': result = a - b; break;
+    case '*': result = a * b; break;
+    case '/': result = a / b; break;
+}
+
+console.log(result);
+
+!Deffault values
+
+const input = require('fs').readFileSync('/dev/stdin', 'utf8').trim();
+const obj = JSON.parse(input);
+
+const name = obj.name || "Guest";
+const role = obj.role || "user";
+
+console.log(name);
+console.log(role);
+
+
+!String split and join 
+
+const input = require('fs').readFileSync('/dev/stdin', 'utf8').trim();
+const lines = input.split('\n');
+const sentence = lines[0];
+const joinChar = lines[1];
+
+const result = sentence.split(' ').join(joinChar);
+console.log(result);
+
+!Nanana
+
+const input = require('fs').readFileSync('/dev/stdin', 'utf8').trim();
+const words = input.split(' ');
+
+const result = words.map(word => {
+    if (word.length === 0) return word;
+    return word.charAt(0).toUpperCase() + word.slice(1);
+}).join(' ');
+
+console.log(result);
+
+
+
+
